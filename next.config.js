@@ -90,10 +90,24 @@ const STELLAR_ORIGINS = [
   'https://api.freighter.app',
 ];
 
+// Bundle size budgets enforced in CI via `npm run analyze` (see
+// scripts/check-bundle-size.js). Any route bundle exceeding its gzip budget
+// fails the build so an accidental heavy import cannot silently inflate the
+// main bundle.
+//
+// Thresholds (gzip):
+//   - main page bundle: < 150KB
+//   - dashboard bundle: < 300KB
+const BUNDLE_SIZE_THRESHOLDS = {
+  main: 150 * 1024,
+  dashboard: 300 * 1024,
+};
+
 const nextConfig = {
   reactStrictMode: true,
   env: {
     NEXT_PUBLIC_API_URL: apiUrl,
+    BUNDLE_SIZE_THRESHOLDS: JSON.stringify(BUNDLE_SIZE_THRESHOLDS),
   },
   async headers() {
     const connectSrc = ["'self'", parsedApiUrl.origin, ...STELLAR_ORIGINS];

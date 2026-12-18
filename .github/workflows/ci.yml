@@ -42,6 +42,9 @@ jobs:
       - name: Build Storybook
         run: npm run build-storybook
 
+      # Bundle size guard (#1010): fails CI if a route bundle exceeds its gzip
+      # threshold (main page < 150KB, dashboard < 300KB). Thresholds are
+      # documented in next.config.js.
       - name: Analyze bundle
         run: npm run analyze
         env:

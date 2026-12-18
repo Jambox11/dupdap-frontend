@@ -10,6 +10,7 @@
     "dev:mock": "NEXT_PUBLIC_API_MOCKING=enabled next dev",
     "prebuild": "node scripts/validate-env.mjs",
     "analyze": "ANALYZE=true next build",
+    "analyze:check": "npm run analyze && node scripts/check-bundle-size.mjs",
     "build": "next build",
     "postbuild": "next-sitemap",
     "start": "next start",
